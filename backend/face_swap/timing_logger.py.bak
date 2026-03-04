@@ -1,0 +1,74 @@
+"""
+Timing logger utility for tracking process latencies.
+Logs timing information to JSON files in backend/timings/{uid}.json
+"""
+
+import json
+import os
+from datetime import datetime, timezone
+from typing import Optional, Dict, Any
+
+
+TIMINGS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'timings')
+
+
+def ensure_timings_dir():
+    """Ensure the timings directory exists"""
+    os.makedirs(TIMINGS_DIR, exist_ok=True)
+
+
+def log_timing(
+    uid: str,
+    process: str,
+    duration_sec: float,
+    **kwargs
+):
+    """
+    Log timing information to JSON file.
+    
+    Args:
+        uid: Unique identifier for the request
+        process: Process name (e.g., 'crop_faces_quick', 'run_face_swap')
+        duration_sec: Duration in seconds
+        **kwargs: Additional fields to include (e.g., num_frames, total_frames, group_id, generation_id)
+    """
+    try:
+        ensure_timings_dir()
+        
+        timing_file = os.path.join(TIMINGS_DIR, f"{uid}.json")
+        
+        # Read existing timings or initialize empty list
+        if os.path.exists(timing_file):
+            try:
+                with open(timing_file, 'r') as f:
+                    timings = json.load(f)
+                    if not isinstance(timings, list):
+                        timings = []
+            except (json.JSONDecodeError, IOError):
+                timings = []
+        else:
+            timings = []
+        
+        # Create timing entry
+        entry = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "process": process,
+            "duration_sec": round(duration_sec, 3),
+            "uid": uid,
+        }
+        
+        # Add additional fields
+        for key, value in kwargs.items():
+            if value is not None:
+                entry[key] = value
+        
+        # Append to timings list
+        timings.append(entry)
+        
+        # Write back to file
+        with open(timing_file, 'w') as f:
+            json.dump(timings, f, indent=2)
+            
+    except Exception as e:
+        # Non-blocking: logging failures shouldn't break the main process
+        print(f"[TIMING LOGGER ERROR] Failed to log timing for {uid}/{process}: {e}")

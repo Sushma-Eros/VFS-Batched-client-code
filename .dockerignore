@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+vfsenv/
+
+# Docker & Git
+.dockerignore
+.git
+.gitignore
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# Jupyter checkpoints (if any)
+.ipynb_checkpoints
+
+# Uploaded videos (runtime data, not needed in image)
+backend/uploaded_videos/
+
+# System files
+.DS_Store
+Thumbs.db

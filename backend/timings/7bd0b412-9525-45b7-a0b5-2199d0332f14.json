@@ -1,0 +1,36 @@
+[
+  {
+    "timestamp": "2026-02-12T15:04:55.858001+00:00",
+    "process": "detection_model_time_all_frames",
+    "duration_sec": 3.249,
+    "uid": "7bd0b412-9525-45b7-a0b5-2199d0332f14",
+    "num_frames": 6
+  },
+  {
+    "timestamp": "2026-02-12T15:04:55.882699+00:00",
+    "process": "crop_faces_quick",
+    "duration_sec": 3.994,
+    "uid": "7bd0b412-9525-45b7-a0b5-2199d0332f14",
+    "num_frames": 6
+  },
+  {
+    "timestamp": "2026-02-12T15:06:33.571398+00:00",
+    "process": "crop_faces_model_time_all_frames",
+    "duration_sec": 85.793,
+    "uid": "7bd0b412-9525-45b7-a0b5-2199d0332f14",
+    "num_frames": 133
+  },
+  {
+    "timestamp": "2026-02-12T15:06:33.783890+00:00",
+    "process": "crop_faces",
+    "duration_sec": 86.583,
+    "uid": "7bd0b412-9525-45b7-a0b5-2199d0332f14",
+    "num_frames": 133
+  },
+  {
+    "timestamp": "2026-02-12T15:06:34.668004+00:00",
+    "process": "upload_target_face_detection",
+    "duration_sec": 77.963,
+    "uid": "7bd0b412-9525-45b7-a0b5-2199d0332f14"
+  }
+]
