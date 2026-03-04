@@ -169,3 +169,5 @@ backend/gfpgan/
 faceswap-video/
 vfsenv/
 venv/
+
+timings/
